@@ -62,9 +62,10 @@ Conventions
 - Dates are YYYY-MM-DD. Deadlines are 23:59 AoE (UTC-12) unless the CFP says otherwise;
   record the CFP's own basis in a milestone's `time_basis`, e.g. "23:59 AoE (UTC−12)",
   "Event local dates", "Not specified".
-- Milestone names in use: "Abstract registration", "Full paper submission", "Notification",
-  "Camera-ready", "Conference window"; tracks like "Main track", "Workshop proposals",
-  "PhD Symposium", "Event". Reuse these rather than inventing variants.
+- Names: for a new edition, reuse the milestone, track and time_basis wording of the
+  series' previous edition. Otherwise the most common ones are "Abstract registration",
+  "Full paper", "Notification", "Camera-ready", "Conference window"; tracks "Main track",
+  "Workshop proposals", "PhD Symposium", "Event". Don't invent variants.
 - Set an edition's key dates and add milestones for its full timeline; keep them consistent.
 
 Rules

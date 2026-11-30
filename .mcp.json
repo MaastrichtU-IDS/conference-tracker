@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "conference-tracker": {
+      "type": "http",
+      "url": "https://conference-tracker.k8s.semanticscience.org/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CONFERENCE_TRACKER_TOKEN:-}"
+      }
+    }
+  }
+}
