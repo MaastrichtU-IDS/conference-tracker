@@ -194,6 +194,27 @@ Refusals (a clash, a stale undo, a bad link) come back as tool errors whose text
 says what to do. The server's instructions explain the series/edition model,
 AoE deadlines and the milestone names in use.
 
+### Keeping it current (the update routine)
+
+`.claude/skills/update-tracker/SKILL.md` is the procedure Claude follows: read
+the tracker, find each edition's official site or CFP, write what it states
+with that page as the source, and end with a report (change ids, what had
+nothing new, doubts for a person). It never cites aggregators and leaves a gap
+rather than guess.
+
+- **On demand**, in Claude Code in this repository with the MCP server added:
+  `/update-tracker ISWC K-CAP` (or "add LREC").
+- **Monthly**, as a Claude Code cloud scheduled task on this repository: it
+  runs `/update-tracker` with no names, which works through the `closed` and
+  `awaiting` series. The cloud session gets the MCP server from `.mcp.json`,
+  which reads the token from `CONFERENCE_TRACKER_TOKEN`, set as an environment
+  variable of the task's cloud environment. Give that run its own token (e.g.
+  "monthly update"), so its edits are told apart in Recent changes; tokens last
+  at most a year, so renew it then.
+
+A local `claude mcp add` entry of the same name takes precedence over
+`.mcp.json`, so locally nothing needs the variable.
+
 The seed loader only runs when no series exists, so it is safe on every boot
 and will not overwrite edits made in the app. Seed rows are editions: `venue`
 names the series and an optional `year` the edition (else the event's year).
