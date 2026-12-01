@@ -29,12 +29,26 @@ If the `tracker_*` tools are not available, stop and say so. Do not fall back to
    or a web search for "<acronym> <year> call for papers". Read the official site or CFP itself.
    Aggregators (WikiCFP, conference-index sites, ResearchBib) only help you find the official page;
    never cite them, and never record a date found only there.
+   - A series counts as checked only once you have opened its official site. Search results alone
+     are not a check: if you couldn't find or open the site, list the series under "For a person".
+   - Look for the next edition where the series announces it: a "future meetings" or "next
+     edition" page, the steering committee or association page, the last edition's closing news.
+   - A site that refuses automated access (403, a bot check) is left to a person: list it under
+     "For a person" with the url. Don't try to get round the refusal.
+   - When the series homepage is empty and you found the official series site (not an edition's),
+     set it (`tracker_update_series`), so the next run starts there.
 3. Decide:
    - **Closed** (deadlines passed): if the next edition is announced officially, add it
      (`tracker_add_edition`, year and whatever is published: location, url, dates). An edition
      announced with no dates yet is still worth adding with its location and url.
    - **Awaiting** (edition exists, no deadlines): fill in the dates once the CFP is out.
    - **Open**: correct only what the official page contradicts.
+   - Whatever the state, record what the official pages publish even without a CFP: event dates,
+     location, the edition's url.
+   - Notes that the official page now settles ("to be confirmed", "reconfirm") can be updated to
+     say what the page says, citing it.
+   - A series that does not run every year (biennial, merged into another event) may have an
+     edition the tracker should not have: say so under "For a person" with the page that shows it.
    - Nothing published yet: change nothing, and note it in the report.
 4. Write:
    - Key dates on the edition (`tracker_update_edition`: abstract, paper, notify, camera, start,
@@ -50,6 +64,9 @@ If the `tracker_*` tools are not available, stop and say so. Do not fall back to
 5. When unsure (two pages disagree, a date is "tentative", the year is ambiguous), leave it and
    put the question in the report. A gap is better than a wrong date.
 
+Take the time to do every series properly: a run that opens twenty official sites carefully is
+the point, not a quick pass over search results.
+
 You cannot delete series or editions. If one looks wrong (a duplicate, a discontinued venue), say
 so in the report for a person.
 
@@ -59,7 +76,7 @@ End with a short report:
 
 - **Updated:** per series, what changed, with the change ids and the source pages.
 - **Added:** new editions or series.
-- **Nothing yet:** series checked with nothing new published, with the page you checked.
+- **Nothing yet:** series checked with nothing new published, with the official page you opened.
 - **For a person:** doubts, conflicts, test or dead series.
 
 Changes can be reviewed and undone at https://conference-tracker.k8s.semanticscience.org (Admin → Recent changes).
