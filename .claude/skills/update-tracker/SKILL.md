@@ -17,10 +17,14 @@ If the `tracker_*` tools are not available, stop and say so. Do not fall back to
 
 - **Named conferences** ("update ISWC", "add LREC"): just those. A name the tracker doesn't know
   is a new series: add it if it is a real, recurring research conference, and say so in the report.
-- **No names (the monthly run):** the to-do list, `tracker_search_series(state="closed")` and
-  `tracker_search_series(state="awaiting")`, then the open series whose shown edition has milestones
-  marked unverified or "Not specified" that an official page may now settle. Skip series whose
-  acronym looks like a test (e.g. TOKENTEST) and mention them in the report.
+- **No names (the monthly run):** every series, in three lists:
+  1. `tracker_search_series(state="closed")` and `tracker_search_series(state="awaiting")`: the to-do list.
+  2. `tracker_search_series(state="open")`: run `tracker_get_series` on each and check those whose
+     next deadline falls within three months (confirm it hasn't moved) or whose milestones are
+     marked unverified, tentative or "Not specified".
+
+  Open series matter as much as the to-do list: a moved deadline there is the costliest mistake.
+  Skip series whose acronym looks like a test (e.g. TOKENTEST) and mention them in the report.
 
 ## For each series
 
@@ -35,8 +39,10 @@ If the `tracker_*` tools are not available, stop and say so. Do not fall back to
      edition" page, the steering committee or association page, the last edition's closing news.
    - A site that refuses automated access (403, a bot check) is left to a person: list it under
      "For a person" with the url. Don't try to get round the refusal.
-   - When the series homepage is empty and you found the official series site (not an edition's),
-     set it (`tracker_update_series`), so the next run starts there.
+   - When the series homepage is empty and you found the official series site, set it
+     (`tracker_update_series`), so the next run starts there. The series site is the one that
+     outlives a single year: a society or steering page (neurips.cc, iclr.cc,
+     iaoa.org/index.php/fois/, biohackathon.org), not an edition's site (iswc2027.semanticweb.org).
 3. Decide:
    - **Closed** (deadlines passed): if the next edition is announced officially, add it
      (`tracker_add_edition`, year and whatever is published: location, url, dates). An edition
@@ -72,7 +78,9 @@ so in the report for a person.
 
 ## Report
 
-End with a short report:
+End with a short report in which every series you were asked to look at appears exactly once,
+so nothing is skipped silently (for an open series with nothing to check, one line in "Nothing yet"
+saying so is enough):
 
 - **Updated:** per series, what changed, with the change ids and the source pages.
 - **Added:** new editions or series.
